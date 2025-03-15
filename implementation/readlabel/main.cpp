@@ -29,7 +29,9 @@ int main(int argc, char const *argv[]) {
             throw std::runtime_error("Failed to open output file.");
         }
 
-        out << single_label.transpose() << std::endl;
+        out << 1 << std::endl;
+        out << 10 << std::endl;
+        out << single_label << std::endl;
         out.close();
 
         std::cout << "Successfully wrote label at index " << label_index << " to " << label_tensor_output << std::endl;
