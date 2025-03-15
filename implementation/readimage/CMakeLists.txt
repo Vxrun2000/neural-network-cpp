@@ -1,2 +1,2 @@
-add_executable(main main.cpp)
-target_link_libraries(main PRIVATE eigen)
+add_executable(readimage main.cpp)
+target_link_libraries(readimage PRIVATE eigen)

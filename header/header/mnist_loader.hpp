@@ -32,9 +32,9 @@ Eigen::MatrixXd read_mnist_images(const std::string &filename, int &num_images, 
     Eigen::MatrixXd images(num_images, rows * cols);
     for (int i = 0; i < num_images; i++) {
         std::vector<uint8_t> buffer(rows * cols);
-        file.read(reinterpret_cast<char*>(buffer.data()), rows * cols);
+        file.read(reinterpret_cast<char*>(buffer.data()),rows*cols);
         for (int j = 0; j < rows * cols; j++) {
-            images(i, j) = buffer[j] / 255.0;  // Normalize pixel values
+            images(i, j) = (buffer[j]) / 255.0;  // Normalize pixel values
         }
     }
     file.close();
