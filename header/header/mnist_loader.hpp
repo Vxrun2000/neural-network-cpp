@@ -30,13 +30,23 @@ Eigen::MatrixXd read_mnist_images(const std::string &filename, int &num_images, 
     cols = swap_endian(num_cols);
 
     Eigen::MatrixXd images(num_images, rows * cols);
-    for (int i = 0; i < num_images; i++) {
-        std::vector<uint8_t> buffer(rows * cols);
-        file.read(reinterpret_cast<char*>(buffer.data()),rows*cols);
-        for (int j = 0; j < rows * cols; j++) {
-            images(i, j) = (buffer[j]) / 255.0;  // Normalize pixel values
-        }
+for (int i = 0; i < num_images; i++) {
+    std::vector<uint8_t> buffer(rows * cols);
+    file.read(reinterpret_cast<char*>(buffer.data()), rows * cols);
+
+    // Convert uint8_t to double
+    std::vector<double> double_buffer(rows * cols);
+    for (int j = 0; j < rows * cols; j++) {
+        double_buffer[j] = buffer[j] / 255.0; // Normalize pixel values
     }
+
+    // Map to Eigen matrix
+    Eigen::MatrixXd img_matrix = Eigen::Map<Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor>>(double_buffer.data(), rows, cols);
+
+    // Store row-wise in images
+    images.row(i) = Eigen::Map<Eigen::RowVectorXd>(img_matrix.data(), rows * cols);
+}
+
     file.close();
     return images;
 }

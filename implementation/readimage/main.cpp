@@ -2,8 +2,9 @@
 #include <iostream>
 #include <fstream>
 #include <Eigen/Dense>
-void visualize(const Eigen::MatrixXd & mat,int nrows,int ncolumns){
-  auto mat2=mat.cast<bool>().transpose();
+void visualize(Eigen::MatrixXd mat,int nrows,int ncolumns){
+  mat.resize(nrows, ncolumns);
+  auto mat2=mat.cast<bool>();
   std::cout<<mat2<<std::endl;
 }
 
@@ -27,7 +28,6 @@ int main(int argc, char const *argv[]) {
         }
 
         Eigen::MatrixXd single_image = images.row(image_index);
-        single_image.resize(rows, cols);
         visualize(single_image,rows,cols);
 
         std::ofstream out(image_tensor_output);
@@ -35,7 +35,10 @@ int main(int argc, char const *argv[]) {
             throw std::runtime_error("Failed to open output file.");
         }
 
-        out << single_image << std::endl;
+        out << 2 << std::endl;
+        out << rows << std::endl;
+        out << cols << std::endl;
+        out << single_image.transpose() << std::endl;
         out.close();
 
         std::cout << "Successfully wrote image at index " << image_index << " to " << image_tensor_output << std::endl;
