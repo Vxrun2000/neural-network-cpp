@@ -1,4 +1,4 @@
-#include "header/mnist_loader.hpp"
+#include "mnist_loader.hpp"
 #include <iostream>
 #include <fstream>
 #include <Eigen/Dense>
