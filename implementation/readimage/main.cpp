@@ -38,7 +38,7 @@ int main(int argc, char const *argv[]) {
         out << 2 << std::endl;
         out << rows << std::endl;
         out << cols << std::endl;
-        out << single_image.transpose() << std::endl;
+        out << single_image << std::endl;
         out.close();
 
         std::cout << "Successfully wrote image at index " << image_index << " to " << image_tensor_output << std::endl;
