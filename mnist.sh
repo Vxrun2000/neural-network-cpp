@@ -1,1 +1,3 @@
-echo "This script should trigger the training and testing of your neural network implementation..."
+#!/bin/bash
+
+ ./executable/nnetwork $1
