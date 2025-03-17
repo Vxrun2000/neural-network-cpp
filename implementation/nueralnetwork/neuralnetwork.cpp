@@ -1,4 +1,9 @@
+#include <iostream>
 #include <FCneuralNet.hpp>
+#include <FC_Layer.hpp>
+#include <Relu.hpp>
+#include <softmax.hpp>
+#include <crossEntropy.hpp>
 
 int main(int argc, char const *argv[])
 {
@@ -18,19 +23,21 @@ int main(int argc, char const *argv[])
     int outputsize = 10;
     double learningrate = 1e-3;
 
-    FCneuralNet network;
-    base *FC1 = new FC_Layer(hiddensize, inputsize, learningrate);
-    base *relu1 = new Relu();
-    base *FC2 = new FC_Layer(outputsize, hiddensize, learningrate);
-    base *smax = new softmax();
-    base *loss = new crossEntropy();
+    crossEntropy ll;
+    FCneuralNet network(ll);
+    baselayer *FC1 = new FC_Layer(hiddensize, inputsize, learningrate);
+    baselayer *relu1 = new Relu();
+    baselayer *FC2 = new FC_Layer(outputsize, hiddensize, learningrate);
+    baselayer *smax = new softmax();
 
     network.append(FC1);
     network.append(relu1);
     network.append(FC2);
     network.append(smax);
 
-    network.forward();
+    Eigen::MatrixXd img;
+
+    network.forward(img);
 
     return EXIT_SUCCESS;
 }

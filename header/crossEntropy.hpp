@@ -1,24 +1,30 @@
+#ifndef CROSSENTROPY_HPP
+#define CROSSENTROPY_HPP
+
+
 #pragma once
-#include "baselayer.hpp"
 #include <Eigen/Dense>
 
-class crossEntropy : baselayer
+class crossEntropy 
 {
 public:
-    crossEntropy();
-    Eigen::MatrixXd forward(Eigen::MatrixXd &prediction, Eigen::MatrixXd &actual)
+    crossEntropy(){}
+    
+    Eigen::MatrixXd forward(Eigen::MatrixXd prediction, Eigen::MatrixXd actual) 
     {
         this->input = prediction; 
         return -(actual.array() * prediction.array().log()).rowwise().sum();
     }
 
-    Eigen::MatrixXd backward(Eigen::MatrixXd &actual)
+    Eigen::MatrixXd backward(Eigen::MatrixXd actual)
     {
         return input - actual;
     }
 
-    ~crossEntropy();
+    ~crossEntropy(){}
 
 private:
     Eigen::MatrixXd input;
 };
+
+#endif

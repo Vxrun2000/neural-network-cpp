@@ -1,31 +1,37 @@
+#ifndef SOFTMAX_HPP
+#define SOFTMAX_HPP
+
 #pragma once
 #include "baselayer.hpp"
 #include <Eigen/Dense>
 
-class softmax : baselayer
+class softmax : public baselayer
 {
 public:
-    softmax(/* args */);
+    softmax(/* args */){}
 
-    Eigen::MatrixXd forward(Eigen::MatrixXd &in)
+    Eigen::MatrixXd forward(Eigen::MatrixXd out) override
     {
-        this->input = in;
-        auto out = in;
         out.colwise() -= out.rowwise().maxCoeff();
         out = out.array().exp();
         auto val = out.colwise().sum();
         for (size_t i = 0; auto rowref : out.rowwise())
-            rowref /= val(i++);
+        rowref /= val(i++);
+        this->output = out;
         return out;
     }
 
-    Eigen::MatrixXd backward(Eigen::MatrixXd &err)
+    Eigen::MatrixXd backward(Eigen::MatrixXd err) override
     {
-        error
+        auto& out = this->output;
+        //TODO
+        return out.array() * (err).array(); 
     }
 
-    ~softmax();
+    ~softmax(){}
 
 private:
-    Eigen::MatrixXd input;
+    Eigen::MatrixXd output;
 };
+
+#endif

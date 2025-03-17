@@ -1,9 +1,9 @@
+#ifndef FCNEURALNET
+#define FCNEURALNET
+
 #pragma once
 
 #include "baselayer.hpp"
-#include "FC_Layer.hpp"
-#include "Relu.hpp"
-#include "softmax.hpp"
 #include "crossEntropy.hpp"
 
 #include <Eigen/Dense>
@@ -14,7 +14,7 @@ class FCneuralNet
 {
     /* data */
 public:
-    FCneuralNet(/* args */);
+    FCneuralNet(crossEntropy lossl) : losslayer(lossl) {};
     void append(baselayer *layer)
     {
         net.push_back(layer);
@@ -40,8 +40,11 @@ public:
         return image;
     }
 
-    ~FCneuralNet();
+    ~FCneuralNet(){}
 
 private:
     std::vector<baselayer *> net;
+    crossEntropy losslayer;
 };
+
+#endif
