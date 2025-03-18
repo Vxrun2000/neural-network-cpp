@@ -27,20 +27,28 @@ public:
         {
             image = layer->forward(image);
         }
+
         return image;
     }
 
-    Eigen::MatrixXd backward(Eigen::MatrixXd &image)
+    void backward(Eigen::MatrixXd &label)
     {
-
+        auto error = losslayer.backward(label);
         for (auto &layer : std::ranges::reverse_view(net))
         {
-            image = layer->forward(image);
+            error = layer->backward(error);
         }
-        return image;
     }
 
-    ~FCneuralNet(){}
+    Eigen::MatrixXd train(Eigen::MatrixXd images, Eigen::MatrixXd label)
+    {
+        auto res = this->forward(images);
+        auto loss = losslayer.forward(res, label);
+        this->backward(label);
+        return loss;
+    }
+
+    ~FCneuralNet() {}
 
 private:
     std::vector<baselayer *> net;

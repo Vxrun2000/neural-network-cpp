@@ -17,7 +17,7 @@ public:
 
     Eigen::MatrixXd backward(Eigen::MatrixXd error) override
     {
-        return ((this->input).array() <= 0.0).cast<double>() * error.array();
+        return error.array() * ((this->input).array() >= 0.0).cast<double>() ;
     }
 
     ~Relu(){}

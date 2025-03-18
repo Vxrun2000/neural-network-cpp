@@ -17,7 +17,7 @@ int main(int argc, char const *argv[])
         // return EXIT_FAILURE;
     }
 
-#if 1
+#if 0
     std::string image_dataset_input(argv[1]);
     std::string image_tensor_output(argv[2]);
     size_t image_index = std::stoull(argv[3]);

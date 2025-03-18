@@ -13,7 +13,7 @@ public:
     Eigen::MatrixXd forward(Eigen::MatrixXd prediction, Eigen::MatrixXd actual) 
     {
         this->input = prediction; 
-        return -(actual.array() * prediction.array().log()).rowwise().sum();
+        return -(actual.array() * prediction.array().log()).colwise().sum();
     }
 
     Eigen::MatrixXd backward(Eigen::MatrixXd actual)

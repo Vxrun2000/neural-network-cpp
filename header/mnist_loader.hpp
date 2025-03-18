@@ -58,8 +58,6 @@ Eigen::MatrixXd read_mnist_images(const std::string &filename, int &num_images, 
 
     for (auto col : images.rowwise())
     {
-        //        file.read(reinterpret_cast<char *>(buffer.data()), rows * cols);
-
         for (int j = 0; j < rows * cols; ++j)
         {
             uint8_t val = 0;

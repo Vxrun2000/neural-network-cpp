@@ -1,3 +1,3 @@
 #!/bin/bash
 
- ./executable/nnetwork $1
+./executable/nnetwork $1
