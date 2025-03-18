@@ -7,7 +7,7 @@
 int main(int argc, char const *argv[])
 {
     bool debugprint = true;
-    bool accuprint = true;
+    bool accurprint = true;
     std::string configfilepath;
     if (argc != 2)
     {
@@ -50,21 +50,25 @@ int main(int argc, char const *argv[])
             }
         }
     }
-    auto test_images = read_mnist_images(nnparams.rel_path_test_images, numimages, rows, cols);
+
+    int correct = 0, total = 0;
+    size_t predicted = 0, actual = 0;
+    auto test_image = read_mnist_images(nnparams.rel_path_test_images, total, rows, cols);
     auto test_labels = read_mnist_labels(nnparams.rel_path_test_labels, numlabels);
 
-    size_t correct{0}, total = numimages;
-    size_t predicted{}, actual{};
-
     std::ofstream logfile(nnparams.rel_path_log_file);
+
     auto total_batches = total / nnparams.batch_size;
+
+
     Eigen::MatrixXd outputs;
+
     for (size_t batchno = 0; batchno < total_batches; ++batchno)
     {
         int batchstart = batchno * nnparams.batch_size;
-        logfile << "Current batch: " << batchstart << std::endl;
-        images = test_images.middleRows(batchstart, nnparams.batch_size).transpose();
-        labels = test_images.middleRows(batchstart, nnparams.batch_size).transpose();
+        logfile << "Current batch: " << batchno << std::endl;
+        images = test_image.middleRows(batchstart, nnparams.batch_size).transpose();
+        labels = test_labels.middleRows(batchstart, nnparams.batch_size).transpose();
         outputs = neuralnetwork.forward(images);
         for (size_t i = 0; i < nnparams.batch_size; ++i)
         {
@@ -77,8 +81,7 @@ int main(int argc, char const *argv[])
                 ++correct;
         }
     }
-    if (accuprint)
+    if (accurprint)
         std::cout << "accuracy on test data is " << 100 * static_cast<double>(correct) / total << "\n";
-
     return EXIT_SUCCESS;
 }
