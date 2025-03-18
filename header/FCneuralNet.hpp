@@ -20,7 +20,7 @@ public:
         net.push_back(layer);
     }
 
-    Eigen::MatrixXd forward(Eigen::MatrixXd &image)
+    Eigen::MatrixXd forward(Eigen::MatrixXd image)
     {
 
         for (auto &layer : net)
