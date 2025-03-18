@@ -34,8 +34,9 @@ public:
     void backward(Eigen::MatrixXd &label)
     {
         auto error = losslayer.backward(label);
-        for (auto &layer : std::ranges::reverse_view(net))
+        for (auto rbig = net.rbegin(); rbig != net.rend(); ++rbig)
         {
+            auto layer = *rbig;
             error = layer->backward(error);
         }
     }

@@ -10,15 +10,13 @@ class softmax : public baselayer
 public:
     softmax(/* args */) {}
 
-    Eigen::MatrixXd forward(Eigen::MatrixXd in) override
+    Eigen::MatrixXd forward(Eigen::MatrixXd input_tensor) override
     {
-        this->output = (in.rowwise() - in.colwise().maxCoeff()).array().exp();
-        auto val = (this->output).colwise().sum();
-        for (auto col : (this->output).rowwise())
-        {
-            col = col.array() / val.array();
-        }
-        return this->output;
+        // b x 10
+        Eigen::MatrixXd shifted_input = input_tensor.array().rowwise() - input_tensor.rowwise().maxCoeff().array();
+        result_tensor_ = shifted_input.array().exp();
+        result_tensor_ = result_tensor_.array().colwise() / result_tensor_.rowwise().sum().array();
+        return result_tensor_;
     }
 
     Eigen::MatrixXd backward(Eigen::MatrixXd err) override
@@ -29,7 +27,7 @@ public:
     ~softmax() {}
 
 private:
-    Eigen::MatrixXd output;
+    Eigen::MatrixXd result_tensor_;
 };
 
 #endif

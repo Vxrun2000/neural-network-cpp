@@ -11,19 +11,19 @@ public:
     Relu(){}
     Eigen::MatrixXd forward(Eigen::MatrixXd in) override
     {
-        this->input = in;
+        this->input_tensor = in;
         return in.cwiseMax(0);
     }
 
     Eigen::MatrixXd backward(Eigen::MatrixXd error) override
     {
-        return error.array() * ((this->input).array() >= 0.0).cast<double>() ;
+        return ((this->input_tensor).array() > 0.0).select(error, 0) ;
     }
 
     ~Relu(){}
 
 private:
-    Eigen::MatrixXd input;
+    Eigen::MatrixXd input_tensor;
 };
 
 #endif

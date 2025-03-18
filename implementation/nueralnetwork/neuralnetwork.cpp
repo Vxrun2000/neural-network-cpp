@@ -8,9 +8,10 @@
 #include "mnist_loader.hpp"
 #include "configreader.hpp"
 
-size_t inverse_one_hot(const auto &label)
+size_t inverse_one_hot(const Eigen::MatrixXd &label)
 {
-    return std::distance(label.begin(), std::max_element(label.begin(), label.end()));
+    //return std::distance(label.begin(), std::max_element(label.begin(), label.end()));
+    return 0;
 }
 
 int main(int argc, char const *argv[])
@@ -53,8 +54,8 @@ int main(int argc, char const *argv[])
     {
         for (size_t batchstart = 0; batchstart < numimages; batchstart += nnparams.batch_size)
         {
-            auto imageset = trainimgs.middleRows(batchstart, nnparams.batch_size).transpose();
-            auto labelset = trainlabels.middleRows(batchstart, nnparams.batch_size).transpose();
+            auto imageset = trainimgs.middleRows(batchstart, nnparams.batch_size);
+            auto labelset = trainlabels.middleRows(batchstart, nnparams.batch_size);
             auto loss = network.train(imageset, labelset);
             auto avgloss = loss.sum() / nnparams.batch_size;
             std::cout << "epoch is : " << std::setw(1) << epochnum
