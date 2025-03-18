@@ -18,9 +18,9 @@ int main(int argc, char const *argv[])
     {
         std::cerr << "Usage: " << argv[0] << " <image_dataset_input> <image_tensor_output> <image_index>\n";
         // return EXIT_FAILURE;
-        image_dataset_input = "../mnist-datasets/train-images.idx3-ubyte"; // argv[1]);//
-        image_tensor_output = "image_out.txt";                             // argv[2]);//"
-        image_index = std::stoull("0");                                                           // argv[3]);//
+        image_dataset_input = "../mnist-datasets/train-images.idx3-ubyte";
+        image_tensor_output = "image_out.txt";
+        image_index = std::stoull("0");
     }
     else
     {
