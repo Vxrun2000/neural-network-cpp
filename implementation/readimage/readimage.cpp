@@ -11,21 +11,23 @@ void visualize(Eigen::MatrixXd mat, int nrows, int ncolumns)
 
 int main(int argc, char const *argv[])
 {
+    std::string image_dataset_input;
+    std::string image_tensor_output;
+    size_t image_index;
     if (argc != 4)
     {
         std::cerr << "Usage: " << argv[0] << " <image_dataset_input> <image_tensor_output> <image_index>\n";
         // return EXIT_FAILURE;
+        image_dataset_input = "../mnist-datasets/train-images.idx3-ubyte"; // argv[1]);//
+        image_tensor_output = "image_out.txt";                             // argv[2]);//"
+        image_index = std::stoull("0");                                                           // argv[3]);//
     }
-
-#if 0
-    std::string image_dataset_input(argv[1]);
-    std::string image_tensor_output(argv[2]);
-    size_t image_index = std::stoull(argv[3]);
-#else
-    std::string image_dataset_input("../mnist-datasets/train-images.idx3-ubyte"); // argv[1]);//
-    std::string image_tensor_output("image_out.txt");                             // argv[2]);//"
-    size_t image_index = std::stoull("0");                                        // argv[3]);//
-#endif
+    else
+    {
+        image_dataset_input = argv[1];
+        image_tensor_output = argv[2];
+        image_index = std::stoull(argv[3]);
+    }
     try
     {
         int num_images, rows, cols;
