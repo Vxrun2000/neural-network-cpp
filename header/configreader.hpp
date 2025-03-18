@@ -29,9 +29,9 @@ NeuralNetworkParams configfile_to_nnparams(std::string &filename)
         std::string key;
         if (std::getline(iss, key, '='))
         {
-            std::erase(key, ' ');
             std::string value;
             std::getline(iss, value);
+            std::erase(key, ' ');
             std::erase(value, ' ');
             if (key == "num_epochs")
                 nn.num_epochs = std::stoul(value);
