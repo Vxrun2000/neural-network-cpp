@@ -81,7 +81,6 @@ Eigen::MatrixXd read_mnist_labels(const std::string &filename, int &num_labels)
     uint32_t magic_number, num_items;
     file.read(reinterpret_cast<char *>(&magic_number), sizeof(magic_number));
     file.read(reinterpret_cast<char *>(&num_items), sizeof(num_items));
-
     num_labels = swap_endian(num_items);
     Eigen::MatrixXd labels = Eigen::MatrixXd::Zero(num_labels, 10);
 

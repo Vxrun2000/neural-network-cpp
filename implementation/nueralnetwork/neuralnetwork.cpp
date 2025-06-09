@@ -57,9 +57,7 @@ int main(int argc, char const *argv[])
     auto test_labels = read_mnist_labels(nnparams.rel_path_test_labels, numlabels);
 
     std::ofstream logfile(nnparams.rel_path_log_file);
-
     auto total_batches = total / nnparams.batch_size;
-
 
     Eigen::MatrixXd outputs;
 
