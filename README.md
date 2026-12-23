@@ -1,6 +1,6 @@
 # Neural Network from Scratch in C++
 
-A fully connected neural network implemented in **C++** for handwritten-digit classification on the MNIST dataset.
+A fully connected neural network implemented in **C++** for handwritten-digit classification on the MNIST dataset. This was a **university group project**.
 
 The project focuses on implementing the core components of neural-network training and inference without relying on high-level deep-learning frameworks.
 
@@ -19,7 +19,7 @@ The implementation covers the pipeline required to train and evaluate a fully co
 * Training and inference
 * Configuration-driven execution
 
-The project was developed as part of the **Advanced Programming Techniques** coursework during my M.Sc. studies.
+The project was developed by a student group as part of the **Advanced Programming Techniques** coursework during my M.Sc. studies.
 
 ## Technical Stack
 
@@ -55,11 +55,12 @@ This project provided practical experience with:
 * Build automation using CMake
 * Reproducible command-line execution
 
-## Academic Context
+## Academic Context and Credits
 
-This repository originates from a university programming project.
+This repository is a copy of a university group project.
 
-Some infrastructure, datasets, interfaces, and reference utilities were provided as part of the coursework. The neural-network implementation was developed within that framework.
+* **Group members:** Ganwesh, Sriram Katta and Varun Narendra Kumar. The commit history records who committed the code.
+* **Provided by the course:** starter code and infrastructure, including the tensor and matrix-vector utilities in `src/`, the PyTorch reference, the test scripts, the expected results and the CI setup.
 
 ## Note
 
